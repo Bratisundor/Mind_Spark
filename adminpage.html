@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mind Spark</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      min-height: 100vh;
+      background: linear-gradient(to right, #f0f4ff, #fdfcff);
+    }
+
+    .sidebar {
+      position: fixed;
+      /* Make it stay in place */
+      top: 0;
+      left: 0;
+      height: 100vh;
+      /* Full vertical height */
+      width: 230px;
+      background: linear-gradient(180deg, #4b7bff, #cbdcff);
+      padding: 20px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-sizing: border-box;
+      overflow: hidden;
+      /* Prevent internal scroll */
+    }
+
+
+    .sidebar h2 {
+      margin-bottom: 30px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .nav a {
+      display: block;
+      padding: 12px 16px;
+      margin: 8px 0;
+      text-decoration: none;
+      color: white;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+
+    .nav a.active,
+    .nav a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      font-weight: bold;
+    }
+
+    .logout {
+      margin-top: auto;
+      text-align: center;
+      padding: 10px;
+      font-weight: bold;
+      border-top: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ff2222;
+    }
+
+    .main {
+      margin-left: 230px;
+      flex: 1;
+      padding: 30px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .analyticsstats {
+      font-size: 55px;
+      color: #4b7bff;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .analysis-link {
+      color: #3b82f6;
+      text-decoration: none;
+    }
+
+    .analysis-link:hover {
+      text-decoration: underline;
+    }
+
+    .quiz-table-container {
+      margin-top: 40px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .quiz-table-container h2 {
+      font-size: 24px;
+      color: #1f2937;
+      margin-bottom: 20px;
+    }
+
+    .quiz-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .quiz-table th {
+      background-color: #4b7bff;
+      color: white;
+      padding: 16px;
+      text-align: center;
+      font-size: 15px;
+    }
+
+    .quiz-table td {
+      padding: 16px;
+      text-align: center;
+      font-size: 15px;
+      color: #1f2937;
+    }
+
+    .quiz-table tr:nth-child(even) {
+      background-color: #eef2ff;
+    }
+
+    .quiz-table tr:hover {
+      background-color: #dbeafe;
+    }
+
+    .stat-box {
+      flex: 1;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .stat-box h3 {
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+
+    .stat-box.orange {
+      color: #f97316;
+    }
+
+    .stat-box.green {
+      color: #10b981;
+    }
+
+    .stat-box.blue {
+      color: #3b82f6;
+    }
+
+    .quizzes h2 {
+      margin-bottom: 20px;
+      font-size: 22px;
+      color: #1f2937;
+    }
+
+
+    .quizProfile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: rgba(255, 255, 255, 0.2);
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .quizProfilePic {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: white;
+    }
+
+    .quizProfileName {
+      font-weight: bold;
+      color: white;
+      font-size: 14px;
+      line-height: 1.2;
+    }
+
+
+
+
+    .quizTableContainer {
+      margin-top: 40px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .quizTableContainer h2 {
+      font-size: 24px;
+      color: #1f2937;
+      margin-bottom: 20px;
+    }
+
+    .quizTable {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .quizTable th {
+      background-color: #4b7bff;
+      color: white;
+      padding: 16px;
+      text-align: center;
+      font-size: 15px;
+    }
+
+    .quizTable td {
+      padding: 16px;
+      text-align: center;
+      font-size: 15px;
+      color: #1f2937;
+    }
+
+    .quizTable tr:nth-child(even) {
+      background-color: #eef2ff;
+    }
+
+    .quizTable tr:hover {
+      background-color: #dbeafe;
+    }
+
+    .icon-btn {
+      cursor: pointer;
+      margin: 0 6px;
+      font-size: 18px;
+      vertical-align: middle;
+      transition: transform 0.1s;
+    }
+
+    .icon-btn:hover {
+      transform: scale(1.2);
+    }
+
+    .icon-btn.edit {
+      color: #6366f1;
+    }
+
+    .icon-btn.delete {
+      color: #ef4444;
+    }
+
+    .icon-btn.share {
+      color: #10b981;
+    }
+
+    .quizIconBtn {
+      cursor: pointer;
+      margin: 0 6px;
+      font-size: 18px;
+      vertical-align: middle;
+      transition: transform 0.1s;
+    }
+
+    .quizIconBtn:hover {
+      transform: scale(1.2);
+    }
+
+    .quizIconBtn.edit {
+      color: #6366f1;
+    }
+
+    .quizIconBtn.delete {
+      color: #ef4444;
+    }
+
+    .quizIconBtn.share {
+      color: #10b981;
+    }
+
+    .quizLink {
+      color: #3b82f6;
+      text-decoration: none;
+    }
+
+    .quizLink:hover {
+      text-decoration: underline;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(3px);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: linear-gradient(180deg, #4b7bff, #cbdcff);
+      padding: 12px;
+      border-radius: 10px;
+      width: 340px;
+      height: 500px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(255, 159, 16, 0.815);
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    .modal-content h3 {
+      margin-bottom: 8px;
+      color: #ffffff;
+      font-size: 16px;
+    }
+
+    .modal-content img {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 4px;
+    }
+
+    .modal-content p {
+      margin: 2px 0 6px;
+      color: #000000;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .modal-content label {
+      display: block;
+      text-align: left;
+      margin-top: 5px;
+      font-size: 12px;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .modal-content input,
+    .modal-content select {
+      width: 100%;
+      padding: 4px 6px;
+      background-color: rgb(78, 141, 236);
+      margin-top: 2px;
+      border: 1px solid #000000;
+      border-radius: 5px;
+      font-size: 12px;
+      background: transparent;
+      font-weight: bold;
+      color: #000;
+      box-sizing: border-box;
+    }
+
+    .modal-content select {
+      border-color: #1a1a1a;
+    }
+
+    .modal-content input[disabled] {
+      background: transparent;
+      color: #0051ff;
+      font-size: 12px;
+    }
+
+    .phone-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .phone-box {
+      display: flex;
+      align-items: center;
+      padding: 5px 7px;
+      border: 1px solid #1a1a1a;
+      border-radius: 7px;
+      background: transparent;
+      font-size: 13px;
+    }
+
+    #countryCode {
+      font-weight: bold;
+      color: #000000;
+      margin-right: 4px;
+      min-width: 30px;
+      font-size: 12px;
+    }
+
+    .divider {
+      color: #000000;
+      margin-right: 4px;
+    }
+
+    #phoneInput {
+      border: none;
+      outline: none;
+      flex: 1;
+      font-size: 13px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    .save-btn {
+      margin-top: 8px;
+      width: 100%;
+      height: 7%;
+      padding: 7px;
+      background: #0066ff;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .save-btn:hover {
+      background: #001b58;
+    }
+
+    .save-btn:active {
+      transform: scale(0.8);
+    }
+
+    .close-modal {
+      float: right;
+      font-size: 22px;
+      cursor: pointer;
+      color: #ffffff;
+    }
+
+    .close-modal:hover {
+      color: #ff0000;
+    }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 20px;
+    }
+
+    .quiz-card {
+      background: white;
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border-left: 4px solid #6366f1;
+    }
+
+
+    .quiz-card:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: rgba(255, 255, 255, 0.2);
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .profile-pic {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: white;
+    }
+
+    .main-content {
+      margin-left: 230px;
+      flex-grow: 1;
+      padding: 40px;
+      overflow-y: auto;
+    }
+
+    .quiz-container {
+      background-color: #ffffff;
+      max-width: 800px;
+      margin: auto;
+      padding: 35px;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .profile-name {
+      font-weight: bold;
+      color: rgb(28, 11, 177);
+      font-size: 14px;
+      line-height: 1.2;
+    }
+
+    h2 {
+      text-align: center;
+      color: #ffffff;
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin: 20px 0 8px;
+      color: #333;
+    }
+
+    input[type="text"],
+    input[type="file"] {
+      width: 100%;
+      padding: 12px;
+      font-size: 15px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .option input[type="radio"] {
+      margin-top: 2px;
+    }
+
+    .submit-btn {
+      margin-top: 30px;
+      width: 100%;
+      padding: 14px;
+      background-color: #2980b9;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .submit-btn:hover {
+      background-color: #21618c;
+    }
+
+    small {
+      color: #666;
+      font-style: italic;
+    }
+
+    .toggle-wrapper {
+      display: flex;
+      align-items: center;
+      margin-top: 10px;
+      gap: 10px;
+    }
+
+    .toggle-wrapper input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+    }
+
+    #text-question,
+    #image-question {
+      display: none;
+    }
+
+    #text-question.active,
+    #image-question.active {
+      display: block;
+    }
+
+    .question,
+    .analyticsSection,
+    .create {
+      display: none;
+      flex-grow: 1;
+    }
+
+    .question.active,
+    .analyticsSection.active,
+    .create.active {
+      display: block;
+    }
+
+
+    .quiz-card h3 {
+      margin-bottom: 8px;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .quiz-card h3 span {
+      color: #facc15;
+      font-size: 18px;
+    }
+
+
+    .quiz-meta {
+      font-size: 12px;
+      color: #4b5563;
+    }
+
+    .impressions {
+      color: #ef4444;
+      font-weight: bold;
+    }
+
+    .popup {
+      display: none;
+      /* Hidden by default */
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.6);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .popup-content {
+      background-color: white;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      width: 300px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .popup-buttons button {
+      margin: 10px;
+      padding: 10px 15px;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      background-color: #0077b6;
+      color: white;
+      transition: background-color 0.3s ease;
+    }
+
+    .popup-buttons button:hover {
+      background-color: #023e8a;
+    }
+
+
+    #loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.8);
+      /* dark overlay with opacity */
+      backdrop-filter: blur(4px);
+
+      /* background blur effect */
+      display: none;
+      flex-direction: column;
+      /* hidden by default */
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .loading-gif {
+      width: 180px;
+      height: 180px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- popup -->
+  <div id="popup" class="popup">
+    <div class="popup-content">
+      <i class="fa-regular fa-circle-xmark" style="height: 30px;width: 30px;" onclick="closepoup()"></i>
+      <h2 style="color:#0f013c;" id="ph2">Quiz Created Successfully!</h2>
+      <a id="link" href="">
+        <h3>I am the Link</h3>
+      </a>
+      <div class="popup-buttons">
+        <button onclick="copyLink()">Copy Link</button>
+        <button onclick="shareLink()">Share</button>
+
+        <button onclick="shareWhatsApp()" style="background-color: #10b981; font-size: larger;"> <i
+            class="fa-brands fa-whatsapp"></i>WhatsApp</button>
+        <button onclick="shareFacebook()" style="font-size: larger;"><i
+            class="fa-brands fa-square-facebook"></i>acebook</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- popup -->
+
+
+  <!---Loader -->
+  <div id="loading-overlay">
+    <img src="loading.gif" alt="Loading..." class="loading-gif" />
+    <h2 style="color: white;">Loading.....</h2>
+  </div>
+
+
+  <div class="sidebar">
+    <div>
+      <div style="display: flex;">
+        <img style="height: 70px;width: 70px;" src="logo.gif">
+        <h2>Mind Spark</h2>
+      </div>
+      <div class="nav">
+        <a id="dashboardLink" class="active">Dashboard</a>
+        <a id="analyticsLink">Analytics</a>
+        <a id="createLink">Create Quiz</a>
+      </div>
+    </div>
+    <div>
+      <div class="profile" onclick="openModal()">
+        <img src="" alt="Profile Photo" id="profilePhoto" class="profile-pic" />
+        <span class="profile-name" id="profileName">Loading...</span>
+      </div>
+      <button class="logout" onclick="logout()" style="background-color: transparent; border: none;">LOGOUT</button>
+    </div>
+  </div>
+
+  <div class="question active">
+    <div class="main">
+      <div class="stats">
+        <div class="stat-box orange">
+          <h3 id="quiznum">--</h3>
+          <p>Quiz Created</p>
+        </div>
+        <div class="stat-box green">
+          <h3 id="questionnum">--</h3>
+          <p>Questions Created</p>
+        </div>
+        <div class="stat-box blue">
+          <h3 id="impression">--</h3>
+          <p>Total Impressions</p>
+        </div>
+      </div>
+      <div class="quizzes">
+        <h2>Trending Quizzes</h2>
+        <div id="quiz-grid" class="quiz-grid">
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="create">
+    <div class="main-content">
+      <div class="quiz-container">
+        <h2>Create New Quiz</h2>
+
+        <label for="Name">Quiz Name</label>
+        <input type="text" id="name" name="" placeholder="Enter name of quiz">
+        <label>Question Type</label>
+        <div class="toggle-wrapper">
+          <input type="checkbox" id="toggleType" />
+          <label for="toggleType">Use image instead of text</label>
+        </div>
+        <div id="text-question" class="active">
+          <label for="question">Question (Text)</label>
+          <input type="text" id="question" name="question" placeholder="Enter your question">
+        </div>
+        <div id="image-question">
+          <label for="question-image">Upload an Image</label>
+          <input type="file" id="question-image" name="question-image" accept="image/*">
+        </div>
+        <label>Options (Select the correct answer)</label>
+        <div class="options">
+          <div class="option">
+            <input type="radio" name="correct" value="1" required>
+            <input type="text" name="option1" placeholder="Option 1" required>
+          </div>
+          <div class="option">
+            <input type="radio" name="correct" value="2">
+            <input type="text" name="option2" placeholder="Option 2" required>
+          </div>
+          <div class="option">
+            <input type="radio" name="correct" value="3">
+            <input type="text" name="option3" placeholder="Option 3" required>
+          </div>
+          <div class="option">
+            <input type="radio" name="correct" value="4">
+            <input type="text" name="option4" placeholder="Option 4" required>
+          </div>
+        </div>
+        <button onclick="createQuiz(false)" class="submit-btn">next</button>
+        <button onclick="createQuiz(true)" class="submit-btn">Save Quiz</button>
+
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="analyticsSection">
+
+    <div class="main">
+      <div class="analyticsstats">Quiz Analysis</div>
+      <div class="quiz-table-container">
+        <table class="quiz-table">
+          <thead>
+            <tr>
+              <th>S.No</th>
+              <th>Quiz Name</th>
+              <th>Created on</th>
+              <th>Impression</th>
+              <th>Actions</th>
+              <th>Analysis</th>
+            </tr>
+          </thead>
+          <tbody id="analysistable">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="profileModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal()">&times;</span>
+      <h3 style="font-size: 20px; font-weight:bolder;">Profile Details</h3>
+      <div
+        style="background: #bac6ff; margin-bottom: 20px; padding: 15px;border-radius: 10px;width: 315px;text-align: center;">
+        <img src="" id="modalPhoto" alt="Profile Photo" />
+        <p id="modalName" style="font-weight: 1000; font-size: 25px; margin-bottom: 1px;">Name</p>
+        <p id="modalEmail" style="font-weight: 500; font-size: 14px;">email@example.com</p>
+      </div>
+
+
+      <div style="display: flex; margin-bottom: 10px;  ">
+        <label for="joinDate" style="color: #000; font-weight: bold; font-size: 14px;">Join Time: </label>
+        <input type="text" id="joinDate"
+          style="display: flex; font-size: 16px; border: none; color: #06163a;  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;"
+          disabled />
+      </div>
+      <button class="save-btn" onclick="saveChanges()">Save Changes</button>
+    </div>
+  </div>
+
+
+  <script>
+    const baseURL = window.location.origin;
+
+
+    // Admins page.html er <script> e:
+    const token = localStorage.getItem("token");
+
+    fetch("https://colleage-project-2025-bpcit-mind-spark.onrender.com/verify-token", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`
+      }
+    })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          console.log("User verified", data.user);
+          // Show admin content
+        } else {
+          window.location.href = "login.html"; // Redirect to login
+        }
+      });
+
+
+
+    let adminID;
+    const quizCards = [
+    ];
+
+
+    let question = []; // Must be global or retained across calls
+
+    async function createQuiz(param) {
+      console.log("Creating quiz...");
+
+      let result;
+
+      if (!param) {
+        const questionInput = document.getElementById("question");
+        const imageInput = document.getElementById("question-image");
+        const optionInputs = document.querySelectorAll(".options .option input[type='text']");
+        const correctOption = document.querySelector("input[name='correct']:checked");
+
+        const questionText = questionInput ? questionInput.value.trim() : "";
+        const imageFile = imageInput && imageInput.files.length > 0 ? imageInput.files[0] : null;
+        const options = Array.from(optionInputs).map(input => input.value.trim());
+
+        const correctIndex = correctOption ? parseInt(correctOption.value) - 1 : -1;
+        const correctAnswer = correctIndex >= 0 ? options[correctIndex] : "";
+
+        if (imageFile) {
+          const formData = new FormData();
+          formData.append('image', imageFile); // Field name must match multer config
+
+          const response = await fetch('https://colleage-project-2025-bpcit-mind-spark.onrender.com/upload', {
+            method: 'POST',
+            body: formData
+          });
+
+          result = await response.json();
+          console.log(result.URL); // ✅ Use 'URL' based on your backend
+        }
+
+        const quizObject = {
+          question: questionText,
+          image: result ? result.URL : "",
+          options: options,
+          ans: correctAnswer,
+          impressions: 0,
+          right: 0,
+          wrong: 0
+        };
+        if (!correctAnswer) {
+          alert("please select the correct answer");
+          return;
+        }
+
+        question.push(quizObject);
+        console.log("Added Question:", JSON.stringify(quizObject, null, 2));
+
+        // Clear inputs
+        document.getElementById("question").value = "";
+        document.getElementById("question-image").value = "";
+        document.querySelectorAll(".options .option input[type='text']").forEach(input => input.value = "");
+        const checkedRadio = document.querySelector("input[name='correct']:checked");
+        if (checkedRadio) checkedRadio.checked = false;
+      }
+
+      if (param) {
+
+        const questionInput = document.getElementById("question");
+        const imageInput = document.getElementById("question-image");
+        const optionInputs = document.querySelectorAll(".options .option input[type='text']");
+        const correctOption = document.querySelector("input[name='correct']:checked");
+
+        const questionText = questionInput ? questionInput.value.trim() : "";
+        const imageFile = imageInput && imageInput.files.length > 0 ? imageInput.files[0] : null;
+        const options = Array.from(optionInputs).map(input => input.value.trim());
+
+        const correctIndex = correctOption ? parseInt(correctOption.value) - 1 : -1;
+        const correctAnswer = correctIndex >= 0 ? options[correctIndex] : "";
+
+        if (imageFile) {
+          const formData = new FormData();
+          formData.append('image', imageFile); // Field name must match multer config
+
+          const response = await fetch('https://colleage-project-2025-bpcit-mind-spark.onrender.com/upload', {
+            method: 'POST',
+            body: formData
+          });
+
+          result = await response.json();
+          console.log(result.URL); // ✅ Use 'URL' based on your backend
+        }
+
+        const quizObject = {
+          question: questionText,
+          image: result ? result.URL : "",
+          options: options,
+          ans: correctAnswer,
+          impressions: 0,
+          right: 0,
+          wrong: 0
+        };
+        if (!correctAnswer) {
+          alert("please select the correct answer");
+          return;
+        }
+
+        question.push(quizObject);
+        console.log("Added Question:", JSON.stringify(quizObject, null, 2));
+
+        // Clear inputs
+        document.getElementById("question").value = "";
+        document.getElementById("question-image").value = "";
+        document.querySelectorAll(".options .option input[type='text']").forEach(input => input.value = "");
+        const checkedRadio = document.querySelector("input[name='correct']:checked");
+        if (checkedRadio) checkedRadio.checked = false;
+
+
+
+
+
+
+
+
+        let finalquiz = {
+          name: document.getElementById('name').value,
+          author: await fetchDashboard(),
+          impressions: 0,
+          rating: 0,
+          questions: question,
+          players: {}
+        };
+
+        console.log("Final Quiz Object:", finalquiz);
+
+        showLoading();
+        let response = await fetch(`https://colleage-project-2025-bpcit-mind-spark.onrender.com/setquiz?id=${adminID}`, {
+          method: 'POST',
+          headers: {
+            "Authorization": `Bearer ${token}`,
+            "Content-Type": 'application/json'
+          },
+          body: JSON.stringify(finalquiz)
+        });
+
+        let data = await response.json();
+        console.log("Quiz ID:", data.quizId);
+
+
+        if (data.ok || data.quizId || response.ok) {
+          console.log(userPhoto);
+          showPopup(baseURL + '/play.html?qid=' + data.quizId + "&pic=" + userPhoto, 'Quiz Created Successfully!');
+        } else {
+          alert("Sorry, some error occurred.");
+        }
+
+      }
+    }
+
+
+
+
+    const toggle = document.getElementById('toggleType');
+    const textQuestion = document.getElementById('text-question');
+    const imageQuestion = document.getElementById('image-question');
+
+    toggle.addEventListener('change', () => {
+      if (toggle.checked) {
+        textQuestion.classList.add('active');
+        imageQuestion.classList.add('active');
+      } else {
+        imageQuestion.classList.remove('active');
+        textQuestion.classList.add('active');
+      }
+    });
+
+    const dashboardLink = document.getElementById('dashboardLink');
+    const createLink = document.getElementById('createLink');
+    const analyticsLink = document.getElementById('analyticsLink');
+
+    const questionSection = document.querySelector('.question');
+    const createSection = document.querySelector('.create');
+    const analyticsSection = document.querySelector('.analyticsSection');
+
+    dashboardLink.addEventListener('click', (e) => {
+      e.preventDefault();
+
+      fetchDashboard();
+      dashboardLink.classList.add('active');
+      createLink.classList.remove('active');
+      analyticsLink.classList.remove('active');
+
+      questionSection.classList.add('active');
+      createSection.classList.remove('active');
+      analyticsSection.classList.remove('active');
+    });
+
+    createLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      createLink.classList.add('active');
+      dashboardLink.classList.remove('active');
+      analyticsLink.classList.remove('active');
+
+      createSection.classList.add('active');
+      questionSection.classList.remove('active');
+      analyticsSection.classList.remove('active');
+    });
+
+    analyticsLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      fetchAnalysis();
+      createLink.classList.remove('active');
+      dashboardLink.classList.remove('active');
+      analyticsLink.classList.add('active');
+
+      createSection.classList.remove('active');
+      questionSection.classList.remove('active');
+      analyticsSection.classList.add('active');
+    });
+
+    let userPhoto;
+    let userName;
+    let userEmail;
+
+    function fetchProfile(photo, email, name) {
+      userPhoto = photo || 'https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg?semt=ais_hybrid&w=740';
+      userName = name;
+      userEmail = email;
+
+      document.getElementById('profilePhoto').src = userPhoto;
+      document.getElementById('profileName').innerText = userName;
+      document.getElementById('modalPhoto').src = userPhoto;
+      document.getElementById('modalName').innerText = userName;
+      document.getElementById('modalEmail').innerText = userEmail;
+      return { userPhoto, userName, userEmail };
+      // fetchDashboard();
+    }
+    async function fetchAnalysis() {
+      const quizzes = [
+        { name: "Quiz 1", date: "04 Jun, 2025", impression: "001" },
+        { name: "Quiz 2", date: "04 Jun, 2025", impression: "667" },
+        { name: "Quiz 3", date: "06 Sep, 2023", impression: "1.6K" }
+      ];
+
+      const tbody = document.getElementById("analysistable");
+      tbody.innerHTML = ""; // 🧹 Clear old rows first
+
+      quizCards.forEach((quiz, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+      <td>${index + 1}</td>
+      <td>${quiz.name}</td>
+      <td>${quiz.date.slice(0, 10)
+          }</td>
+      <td>${quiz.impressions}</td>
+      <td>
+        <span class="icon-btn delete"><i class="fa-solid fa-trash"></i></span>
+        <span class="icon-btn share"><i class="fa-solid fa-rotate-right"></i></span>
+      </td>
+      <td><a href="analysis.html?id=${quiz._id}" class="analysis-link">Question Wise Analysis</a></td>
+    `;
+        const deleteBtn = row.querySelector('.icon-btn.delete');
+        deleteBtn.addEventListener('click', async () => {
+          console.log("Deleting quiz ID:", quiz._id);
+
+          showLoading();
+          const response = await fetch(`https://colleage-project-2025-bpcit-mind-spark.onrender.com/deletquiz?id=${quiz._id}&admin=${adminID}`, {
+            method: 'DELETE',
+            headers: {
+              "Authorization": `Bearer ${token}`
+            }
+          });
+          if (response.ok) {
+            console.log("Deleted successfully");
+            alert("Quiz " + quiz.name + " deleted successfully");
+            row.remove(); // remove the row from table if deleted
+          } else {
+            alert("Delet Failed");
+            console.log("Delete failed");
+          }
+
+        });
+
+
+        tbody.appendChild(row);
+      });
+    }
+    async function fetchDashboard() {
+
+      //   fetch('https://colleage-project-2025-bpcit-mind-spark.onrender.com/cookie', {
+      //   method: 'GET',
+      //   credentials: 'include' // 🧠 cookie পেতে হলে এটা must
+      // })
+      // .then(res => res.text())
+      // .then(data => console.log(data));
+
+      let quiznum = 0;
+      let questionnum = 0;
+      let timpression = 0;
+      let email1 = localStorage.user;
+      let a = JSON.parse(email1);
+      console.log(a.email);
+
+      showLoading();
+      let response = await fetch('https://colleage-project-2025-bpcit-mind-spark.onrender.com/getAdmin?email=' + a.email, {
+        method: 'GET',
+        headers: {
+          "Authorization": `Bearer ${token}`
+        }
+      });
+      //console.log(response.json());
+      let qarray = await response.json();
+
+      console.log(qarray.quizes);
+
+
+      adminID = qarray._id;
+      console.log(qarray.profilePhoto);
+      fetchProfile(qarray.profilePhoto, qarray.email, qarray.name);
+      for (const id of qarray.quizes) {
+        try {
+          const res = await fetch(`https://colleage-project-2025-bpcit-mind-spark.onrender.com/getquiz?id=${id}`, {
+            method: 'GET',
+            headers: {
+              "Authorization": `Bearer ${token}`
+            }
+          });
+          const quiz = await res.json();
+          quizCards.push(quiz);
+          quiznum = quiznum + 1;
+          quiz.questions.forEach(question => {
+            questionnum = questionnum + 1;
+          });
+          timpression = timpression + quiz.impressions;
+        } catch (error) {
+          console.error("Error fetching quiz with ID:", id, error);
+        }
+      }
+
+
+
+      document.getElementById("quiznum").innerHTML = quiznum;
+      document.getElementById("questionnum").innerHTML = questionnum;
+      document.getElementById("impression").innerHTML = timpression;
+
+      const container = document.getElementById("quiz-grid");
+      container.innerHTML = ""; // 🧹 Clear previous quiz cards
+
+      quizCards.forEach(quiz => {
+        const div = document.createElement("div");
+        div.className = "quiz-card";
+        div.innerHTML = `
+      <h3>${quiz.name} <span>${quiz.rating}</span></h3>
+      <p id="quizid" style="font-size:xx-small">${quiz._id}</p>
+      <p class="quiz-meta">
+        <span class="impressions">${quiz.impressions} 👁</span><br>
+        Created on: ${quiz.date}
+      </p>
+    `;
+
+        div.addEventListener("click", () => {
+          console.log(userPhoto);
+          showPopup(baseURL + '/play.html?qid=' + quiz._id + "&pic=" + userPhoto, 'Share Quiz', 'Share Quiz');
+        });
+
+
+        container.appendChild(div);
+      });
+      return qarray.name;
+    }
+
+    function openModal() {
+
+      document.getElementById('profilePhoto').src = userPhoto;
+      document.getElementById('profileName').innerText = userName;
+      document.getElementById('modalPhoto').src = userPhoto;
+      document.getElementById('modalName').innerText = userName;
+      document.getElementById('modalEmail').innerText = userEmail;
+
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const hh = String(now.getHours()).padStart(2, '0');
+      const min = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('joinDate').value = `${yyyy}/${mm}/${dd} ${hh}:${min}`;
+
+      document.getElementById('profileModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('profileModal').style.display = 'none';
+    }
+
+    function updateCountryCode() {
+      const sel = document.getElementById('countrySelect');
+      document.getElementById('countryCode').innerText = sel.value;
+    }
+
+
+    function saveChanges() {
+      const country = document.getElementById('countrySelect').value;
+      const phone = document.getElementById('phoneInput').value.trim();
+      const join = document.getElementById('joinDate').value;
+      console.log({ country, phone, join });
+      closeModal();
+    }
+    window.addEventListener('click', function (e) {
+      const modal = document.getElementById('profileModal');
+      if (e.target === modal) closeModal();
+    });
+
+
+    function showPopup(link, text) {
+      document.getElementById("popup").style.display = "flex";
+      document.getElementById('link').href = link;
+      document.getElementById('ph2').innerText = text;
+
+      window.generatedLink = link; // store the link globally
+    }
+
+    function copyLink() {
+      navigator.clipboard.writeText(window.generatedLink || "https://example.com")
+        .then(() => alert("Link copied to clipboard!"))
+        .catch(err => alert("Failed to copy link"));
+    }
+
+    function shareLink() {
+      if (navigator.share) {
+        navigator.share({
+          title: "Take this Quiz!",
+          url: window.generatedLink || "https://example.com"
+        }).catch(err => console.log("Share failed", err));
+      } else {
+        alert("Share not supported on this browser");
+      }
+    }
+
+    function shareWhatsApp() {
+      const link = window.generatedLink || "https://example.com";
+      const encodedLink = encodeURIComponent(link);
+      window.open(`https://wa.me/?text=${encodedLink}`, "_blank");
+    }
+
+
+    function shareFacebook() {
+      const link = window.generatedLink || "https://example.com";
+      const encodedLink = encodeURIComponent(link);
+      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodedLink}`, "_blank");
+    }
+
+    function closepoup() {
+      document.getElementById("popup").style.display = "none";
+    }
+
+
+    function showLoading() {
+      document.getElementById("loading-overlay").style.display = "flex";
+      setTimeout(() => {
+        hideLoading();
+      }, 3000);
+      return;
+    }
+
+    function hideLoading() {
+      document.getElementById("loading-overlay").style.display = "none";
+    }
+
+    // window.onload=function(){
+    // fetch('https://colleage-project-2025-bpcit-mind-spark.onrender.com/cookie', {
+    //   method: 'GET',
+    //   credentials: 'include' // 🧠 cookie পেতে হলে এটা must
+    // })
+    // .then(res => res.text())
+    // .then(data => console.log(data));
+
+    // }
+
+    function logout() {
+      alert('logout successfully');
+      localStorage.clear();
+      window.location.reload();
+    }
+
+    window.onload = fetchDashboard;
+  </script>
+
+</body>
+
+</html>

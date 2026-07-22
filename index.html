@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mind Spark</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="custom-body min-h-screen flex flex-col transition-colors duration-300 relative">
+  <!-- Background -->
+
+
+  <!-- Header -->
+  <header class="custom-header sticky top-0 z-50">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+      <img style="height: 50px;width: 70px;" src="logo.gif">
+      <div class="text-2xl font-bold">Mind Spark</div>
+      <nav class="flex gap-4">
+        <button class="nav-icon" title="Home"><i class="fa-solid fa-house"></i></button>
+        <button class="nav-icon" title="Analyze" onclick="location.href='adminpage.html'"><i
+            class="fa-solid fa-chart-pie"></i></button>
+        <button class="nav-icon" title="Create Quiz" onclick="location.href='adminpage.html'"><i
+            class="fa-solid fa-circle-plus"></i></button>
+        <button class="nav-icon" title="Profile"><i class="fa-solid fa-user"></i></button>
+        <button class="nav-icon" title="Logout" onclick="localStorage.clear();alert('Successfully log out')"><i
+            class="fa-solid fa-right-from-bracket"></i></button>
+        <button onclick="toggleDarkMode()" class="nav-icon" title="Light/Dark">
+          <i id="theme-icon" class="fa-solid fa-moon"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <!--  <div class="absolute inset-0 -z-10 bg-center opacity-1 h-[600px]" style="background-image: url(https://res.cloudinary.com/dw8owcnpu/image/upload/v1748932314/quiz-bg_sqzat7.jpg);">-->
+  <!--  </div>-->
+  <!-- Main Section -->
+  <!--  <main class="relative bg-center bg-cover bg-no-repeat h-[1000px] text-white flex items-center justify-center text-center"-->
+  <!--        style="background-image: url('https://res.cloudinary.com/dw8owcnpu/image/upload/v1748932314/quiz-bg_sqzat7.jpg');">-->
+  <div
+    style="position:relative; height:400px;width:100%; background-image:url('https://res.cloudinary.com/desdawnid/image/upload/v1749797063/WhatsApp_Image_2025-06-13_at_12.13.48_d6f17e32_h4b88r.jpg');background-size: cover;justify-content: center;align-items: center; ">
+    <div style="position: absolute; background-color: rgba(0, 0, 0, 0.5);inset: 0;opacity: 0.3;z-index: 0 "></div>
+    <div class="relative  px-6 max-w-2xl mx-auto z-1">
+      <h1 class="text-5xl font-extrabold mb-6">Welcome to Quiz Baaj!</h1>
+      <p class="text-lg mb-6">
+        Empowering educators with smart tools to create, manage, and analyze quizzes effectively.
+      </p>
+      <button class="enroll" onclick="window.location.href='adminpage.html'">Enroll Now</button>
+    </div>
+  </div>
+  <!--  </main>-->
+
+
+
+  <section class="py-5 mt-8">
+
+    <!--<h2 class="gallery-heading-monaco">-->
+    <!--  🎨 Gallery 🎨-->
+    <!--</h2>-->
+    <h2 style="font-size: xxx-large;margin-left: 40%; margin-bottom:100px;color:cornflowerblue">
+      🎨 Gallery 🎨
+    </h2>
+
+
+    <div class="gallery-container mx-auto">
+      <div class="image-container mx-auto">
+        <span style="--i: 1"><img
+            src="https://res.cloudinary.com/desdawnid/image/upload/v1749796639/Screenshot_2025-06-13_115558_lwdrvo.png" /></span>
+        <span style="--i: 2"><img
+            src="https://res.cloudinary.com/desdawnid/image/upload/v1749796639/Screenshot_2025-06-13_115519_iimmoz.png" /></span>
+        <span style="--i: 3"><img
+            src="https://res.cloudinary.com/desdawnid/image/upload/v1749796639/Screenshot_2025-06-13_115618_pcfo38.png" /></span>
+        <span style="--i: 4"><img
+            src="https://res.cloudinary.com/desdawnid/image/upload/v1749796639/Screenshot_2025-06-13_115023_c2dt8l.png" /></span>
+        <span style="--i: 5"><img
+            src="https://res.cloudinary.com/desdawnid/image/upload/v1749796640/Screenshot_2025-06-13_115352_kg7mu7.png" /></span>
+        <span style="--i: 6"><img
+            src="https://res.cloudinary.com/desdawnid/image/upload/v1749796640/Screenshot_2025-06-13_115412_cvsrqg.png" /></span>
+        <span style="--i: 7"><img
+            src="https://res.cloudinary.com/desdawnid/image/upload/v1749796639/Screenshot_2025-06-13_115444_wginfm.png" /></span>
+        <span style="--i: 8"><img
+            src="https://res.cloudinary.com/desdawnid/image/upload/v1749796639/Screenshot_2025-06-13_115332_fie5vh.png" /></span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Footer -->
+  <footer class="custom-footer relative py-12 mt-12">
+    <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div>
+        <p class="footer-title mb-2">BPC Institute of Technology | CST 2022–2025 | Major Project Group - D</p>
+        <p class="footer-subtitle">Developed by:</p>
+        <ul class="space-y-1">
+          <li>Tonay Sadhukhan</li>
+          <li>Brati Sundor Biswas</li>
+          <li>Rakesh Karmakar</li>
+          <li>Sayan Sarkar</li>
+          <li>Sourasish Dutta</li>
+          <li>Siba Karmakar</li>
+          <li>Nabaneet Saha</li>
+          <li>Debanjan Dutta</li>
+        </ul>
+      </div>
+      <div class="pt-8 md:pt-16">
+        <p class="footer-subtitle mb-1">Thanks to our Respective Teachers:</p>
+        <ul class="space-y-1">
+          <li>Dijwenra Nath Biswas</li>
+          <li>Anindita Sarkar</li>
+          <li>Smita Paira</li>
+          <li>Avik Dutta</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-rights text-right">© All rights reserved.</div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    function toggleDarkMode() {
+      const html = document.documentElement;
+      const icon = document.getElementById('theme-icon');
+      const body = document.body;
+      html.classList.toggle('dark');
+      icon.classList.toggle('fa-moon');
+      icon.classList.toggle('fa-sun');
+      body.style.color = html.classList.contains('dark') ? 'white' : '#1f2937';
+    }
+
+    const container = document.querySelector(".image-container");
+    let x = 0;
+    let timer;
+
+    function updateGallery() {
+      container.style.transform = `perspective(1000px) rotateY(${x}deg)`;
+      timer = setTimeout(() => {
+        x -= 45;
+        updateGallery();
+      }, 3000);
+    }
+
+    container.addEventListener("pointerdown", () => {
+      clearTimeout(timer);
+      container.style.cursor = "grabbing";
+    });
+
+    container.addEventListener("pointerup", () => {
+      updateGallery();
+      container.style.cursor = "grab";
+    });
+
+    container.addEventListener("pointerleave", () => {
+      if (!timer) updateGallery();
+      container.style.cursor = "grab";
+    });
+
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        document.querySelector("section.py-12")?.scrollIntoView({ behavior: "smooth" });
+      }, 800);
+    });
+
+    updateGallery();
+  </script>
+</body>
+
+</html>

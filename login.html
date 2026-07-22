@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mind Spark</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg, #4b7bff, #cbdcff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      max-width: 900px;
+      width: 95%;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .left-panel {
+      background: #059669;
+      color: white;
+      flex: 1 1 300px;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .left-panel img {
+      height: 80px;
+      width: 80px;
+      margin-bottom: 10px;
+    }
+
+    .left-panel h1 {
+      font-size: 1.5rem;
+      margin: 0;
+    }
+
+    .left-panel h2 {
+      font-size: 1.8rem;
+      margin: 10px 0;
+    }
+
+    .left-panel p {
+      margin-bottom: 20px;
+      font-size: 1rem;
+    }
+
+    .left-panel button {
+      background-color: white;
+      color: #059669;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .right-panel {
+      flex: 1 1 400px;
+      padding: 40px 30px;
+    }
+
+    .right-panel h3 {
+      margin-bottom: 25px;
+      font-size: 1.5rem;
+      color: #333;
+      text-align: center;
+    }
+
+    label {
+      font-weight: bold;
+      margin-bottom: 5px;
+      display: block;
+      color: #444;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      background: #f9f9f9;
+      font-size: 1rem;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #059669;
+      background: white;
+    }
+
+    .btn {
+      background-color: white;
+      color: #059669;
+      border: 2px solid #059669;
+      border-radius: 20px;
+      padding: 12px 20px;
+      width: 100%;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-bottom: 15px;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background-color: #059669;
+      color: white;
+    }
+
+    #gbtn {
+      background: linear-gradient(to right, #ff7e5f, #ecd712, #04ac04, #0077ff);
+      color: white;
+      border: none;
+      font-weight: bold;
+    }
+
+    #gbtn:hover {
+      opacity: 0.9;
+    }
+
+    .toggle-link {
+      background: none;
+      border: none;
+      color: #059669;
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: block;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    /* 🔽 Mobile Optimized Styles */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        width: 95%;
+      }
+
+      .left-panel {
+        padding: 20px;
+      }
+
+      .left-panel img {
+        height: 60px;
+        width: 60px;
+      }
+
+      .left-panel h2 {
+        font-size: 1.5rem;
+      }
+
+      .right-panel {
+        padding: 25px 20px;
+      }
+
+      input,
+      .btn,
+      .toggle-link {
+        font-size: 1rem;
+      }
+
+      .right-panel h3 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+
+
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="left-panel">
+      <img src="logo.gif" style="height: 100px;width: 100px;">
+      <h1> 🧠 Mind Spark ⚡</h1>
+      <h2>Welcome!</h2>
+      <p>Create your account. <br>For Free!</p>
+      <button onclick="toggleForm('signup')">Sign Up</button>
+    </div>
+    <div class="right-panel">
+      <h3 id="su">Sign-up</h3>
+
+      <label id="name_label">Name:</label>
+      <input id="name_field" type="text" placeholder="Enter your name..." />
+
+      <label>Email:</label>
+      <input id="email_field" type="email" placeholder="Enter your email..." />
+
+      <label id="password_label">Password:</label>
+      <input id="password_field" type="password" placeholder="Enter your password..." />
+
+      <label id="confirm_label">Confirm Password:</label>
+      <input id="confirm_field" type="password" placeholder="Confirm your password..." />
+
+      <button class="btn" id="mainBtn" onclick="sign_up()">Send Signup Link</button>
+      <button class="btn" id="gbtn"><i class="fa-brands fa-google"></i> Sign up with Google</button>
+      <br>
+      <button class="toggle-link" onclick="toggleForm('login')">Already have an account? Login</button>
+    </div>
+  </div>
+
+  <script>
+    const loginBtn = document.getElementById("gbtn");
+    let mode1;
+
+    loginBtn.onclick = () => {
+      const popup = window.open("https://colleage-project-2025-bpcit-mind-spark.onrender.com/auth/google", "_blank", "width=500,height=600");
+
+      window.addEventListener("message", function (event) {
+        if (event.origin !== "https://colleage-project-2025-bpcit-mind-spark.onrender.com") return;
+
+        const { user, token } = event.data;
+        localStorage.setItem("user", JSON.stringify(user));
+        localStorage.setItem("token", token);
+
+        window.location.href = "adminpage.html";
+      });
+    };
+
+    async function sign_up() {
+      if (mode1 === 'signup') {
+        const name = document.getElementById('name_field').value;
+        const email = document.getElementById('email_field').value;
+        const password = document.getElementById('password_field').value;
+        const conpassword = document.getElementById('confirm_field').value;
+
+        if (password !== conpassword) {
+          alert("Re-enter password and confirm password correctly");
+          return;
+        }
+
+        const data = { name, email, password };
+
+        let response = await fetch('https://colleage-project-2025-bpcit-mind-spark.onrender.com/sign-up', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        if (response.ok) {
+          alert("Sign-up Successful");
+          toggleForm('login');
+        } else {
+          alert("Sign-up failed");
+        }
+      } else {
+
+        const email = document.getElementById('email_field').value;
+        const password = document.getElementById('password_field').value;
+        const data = { email, password };
+
+        let response = await fetch('https://colleage-project-2025-bpcit-mind-spark.onrender.com/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        if (response.ok) {
+          const result = await response.json();
+          alert("Login Successful");
+
+          localStorage.setItem('token', result.token);
+          localStorage.setItem('user', JSON.stringify(result.user));
+          window.location.href = 'Admins page.html';
+        } else {
+          alert("Login failed");
+        }
+      }
+    }
+
+    window.toggleForm = function (mode) {
+      mode1 = mode;
+      const nameField = document.getElementById('name_field');
+      const nameLabel = document.getElementById('name_label');
+      const confirmField = document.getElementById('confirm_field');
+      const confirmLabel = document.getElementById('confirm_label');
+      const mainBtn = document.getElementById('mainBtn');
+      const gbtn = document.getElementById('gbtn');
+
+      if (mode === 'login') {
+        document.getElementById('su').innerText = 'Log in';
+        nameField.style.display = 'none';
+        nameLabel.style.display = 'none';
+        confirmField.style.display = 'none';
+        confirmLabel.style.display = 'none';
+        mainBtn.innerText = 'Login';
+        gbtn.innerHTML = `<i class="fa-brands fa-google"></i> Login with Google`;
+      } else {
+        document.getElementById('su').innerText = 'Sign Up';
+        nameField.style.display = 'block';
+
+        nameLabel.style.display = 'block';
+        confirmField.style.display = 'block';
+        confirmLabel.style.display = 'block';
+        mainBtn.innerText = 'Sign Up';
+        gbtn.innerHTML = `<i class="fa-brands fa-google"></i> Sign up with Google`;
+      }
+    };
+
+    toggleForm("signup"); // Default
+  </script>
+
+</body>
+
+</html>
